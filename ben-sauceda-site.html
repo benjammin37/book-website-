@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ben Sauceda</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0E3386;
+    --royal: #1A56C4;
+    --sky: #4A9FD5;
+    --cream: #F5F0E8;
+    --cream-dark: #EDE6D6;
+    --red: #C8102E;
+    --text-dark: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --text-muted: #7a7a7a;
+    --white: #ffffff;
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+    --radius-xl: 48px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2.5rem;
+    background: var(--white);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    box-shadow: 0 2px 16px rgba(14,51,134,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+
+  /* HERO */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 2.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .hero-tag span { opacity: 0.6; }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--royal);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.875rem 1.75rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--royal); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--navy);
+    padding: 0.875rem 1.75rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: 2px solid var(--navy);
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { background: var(--navy); color: var(--white); }
+
+  .hero-accent {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 340px;
+    height: 340px;
+    background: var(--royal);
+    border-radius: 60% 40% 50% 50% / 40% 50% 50% 60%;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+
+  /* PHRASES */
+  .phrases {
+    background: var(--navy);
+    padding: 3rem 2.5rem;
+  }
+  .phrases-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .phrase-card {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 2rem;
+    flex: 1;
+    min-width: 260px;
+    max-width: 400px;
+  }
+  .phrase-card .quote-mark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--sky);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .phrase-card p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+  }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--royal);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-label::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--royal);
+    border-radius: 4px;
+  }
+
+  /* BIO */
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .bio-grid h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+  .bio-grid p {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .bio-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .pill {
+    background: var(--cream-dark);
+    color: var(--navy);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+  .bio-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    box-shadow: 0 8px 48px rgba(14,51,134,0.08);
+  }
+  .bio-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.75rem;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .bio-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+  .bio-card .role {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .stat-box {
+    background: var(--cream);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.75rem;
+    color: var(--navy);
+    display: block;
+    line-height: 1;
+  }
+  .stat-box .lbl {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  /* BOOK */
+  .book-section {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 4rem 3rem;
+    box-shadow: 0 8px 48px rgba(14,51,134,0.06);
+  }
+  .book-inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .book-cover {
+    width: 180px;
+    height: 240px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 8px 16px 48px rgba(14,51,134,0.25);
+    flex-shrink: 0;
+  }
+  .book-cover .vol {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.5rem;
+  }
+  .book-cover .title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+  .book-cover .star-row {
+    color: #FFD700;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+  }
+  .book-info h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .book-info p {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    max-width: 480px;
+  }
+  .book-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #FFF7E6;
+    color: #9A5C00;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4rem 0.85rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--navy);
+    border-radius: var(--radius-xl);
+    padding: 4rem 3rem;
+    text-align: center;
+  }
+  .contact-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .contact-section p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 440px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    background: rgba(255,255,255,0.10);
+    border: 1.5px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius-md);
+    padding: 0.875rem 1.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(255,255,255,0.4); }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: rgba(255,255,255,0.5); }
+  .contact-form textarea { resize: vertical; min-height: 120px; }
+  .btn-white {
+    background: var(--white);
+    color: var(--navy);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-white:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--cream-dark);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 720px) {
+    nav { padding: 1rem 1.25rem; }
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+    .hero-accent { display: none; }
+    .bio-grid { grid-template-columns: 1fr; }
+    .book-inner { grid-template-columns: 1fr; text-align: center; }
+    .book-cover { margin: 0 auto; }
+    .section { padding: 3rem 1.25rem; }
+    .contact-section { padding: 3rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ben Sauceda</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#book">Book</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-accent"></div>
+  <div class="hero-tag"><span>✦</span> Author &amp; Leader</div>
+  <h1>Try hard things.<br><em>Do great things.</em></h1>
+  <p class="hero-sub">
+    Ben Sauceda is a Wichita-based leader, lifelong learner, and featured author in <em>Today's Inspired Leaders Vol. 6</em> — proving it's never too late to level up.
+  </p>
+  <div class="hero-ctas">
+    <a href="#book" class="btn-primary">Get the Book →</a>
+    <a href="#about" class="btn-secondary">About Ben</a>
+  </div>
+</section>
+
+<!-- PHRASES -->
+<div class="phrases">
+  <div class="phrases-inner">
+    <div class="phrase-card">
+      <span class="quote-mark">"</span>
+      <p>Try hard things, do great things.</p>
+    </div>
+    <div class="phrase-card">
+      <span class="quote-mark">"</span>
+      <p>Come with solutions, not your problems.</p>
+    </div>
+  </div>
+</div>
+
+<!-- BIO -->
+<section class="section" id="about">
+  <div class="section-label">About</div>
+  <div class="bio-grid">
+    <div>
+      <h2>A late bloomer who never stopped growing.</h2>
+      <p>
+        Ben Sauceda is proof that the best chapters of life don't always come first. At 42, he walked across the stage at Wichita State University — a milestone that took grit, sacrifice, and a whole lot of showing up. That same spirit defines everything he does.
+      </p>
+      <p>
+        A husband, father, community builder, and die-hard Chicago Cubs fan, Ben leads with heart and challenges others to do the same. His story is one of perseverance, late nights, and the belief that meaningful growth is always worth the cost.
+      </p>
+      <p>
+        Today, Ben is channeling his journey into leadership — helping others find the courage to pursue hard things and build something that matters.
+      </p>
+      <div class="bio-pills">
+        <span class="pill">WSU Graduate</span>
+        <span class="pill">Cubs Fan</span>
+        <span class="pill">Community Builder</span>
+        <span class="pill">Author</span>
+        <span class="pill">Wichita, KS</span>
+      </div>
+    </div>
+    <div>
+      <div class="bio-card">
+        <div class="bio-avatar">BS</div>
+        <h3>Ben Sauceda</h3>
+        <p class="role">Author · Leader · WSU Class of 2024</p>
+        <p style="font-size:0.9rem; color: var(--text-mid); line-height:1.7;">
+          Featured in <em>Today's Inspired Leaders Vol. 6</em>, Ben's chapter shares the lessons he's learned about leadership, resilience, and betting on yourself — even when the odds feel long.
+        </p>
+        <div class="stat-row">
+          <div class="stat-box">
+            <span class="num">42</span>
+            <div class="lbl">Age at Graduation</div>
+          </div>
+          <div class="stat-box">
+            <span class="num">Vol. 6</span>
+            <div class="lbl">Inspired Leaders</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BOOK -->
+<section class="section" id="book">
+  <div class="section-label">The Book</div>
+  <div class="book-section">
+    <div class="book-inner">
+      <div class="book-cover">
+        <div class="vol">Vol. 6</div>
+        <div class="title">Today's Inspired Leaders</div>
+        <div class="star-row">★ ★ ★ ★ ★</div>
+      </div>
+      <div class="book-info">
+        <div class="book-badge">✦ Featured Author</div>
+        <h2>Today's Inspired Leaders, Volume 6</h2>
+        <p>
+          A collection of real stories from real leaders — people who refused to let circumstance define their ceiling. Ben's chapter is a candid look at what it took to go back to school at 42, lead with integrity, and build a life worth talking about.
+        </p>
+        <p>
+          If you've ever felt behind, overlooked, or like the window has passed — this book is for you.
+        </p>
+        <!-- UPDATE THIS HREF WITH THE REAL BOOK PURCHASE LINK -->
+        <a href="#" class="btn-primary" style="width: fit-content;">Purchase the Book →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<!-- NOTE: To make this form actually send emails, sign up at formspree.io
+     and replace the action attribute with your Formspree endpoint URL
+     e.g. action="https://formspree.io/f/yourcode" method="POST" -->
+<section class="section" id="contact">
+  <div class="contact-section">
+    <h2>Let's connect.</h2>
+    <p>Have a question, want to collaborate, or just want to say hey? Reach out — Ben reads every message.</p>
+    <form class="contact-form" action="#" method="POST">
+      <input type="text" name="name" placeholder="Your name" required />
+      <input type="email" name="email" placeholder="Your email" required />
+      <textarea name="message" placeholder="Your message" required></textarea>
+      <button type="submit" class="btn-white">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Ben Sauceda &nbsp;·&nbsp; Built with purpose &nbsp;·&nbsp;
+  <span style="color: var(--royal);">Go Cubs Go.</span>
+</footer>
+
+</body>
+</html>
